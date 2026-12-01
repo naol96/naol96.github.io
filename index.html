@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naol Abdisa (naol96) — Software Engineer | Backend, Web3 &amp; AI Systems</title>
+  <meta name="description" content="Portfolio of Naol Abdisa (naol96) — Software Engineer specializing in Backend Systems, Distributed Architectures, Web3/DeFi Protocols, and AI Systems.">
+  <meta property="og:title" content="Naol Abdisa (naol96) — Software Engineer | Backend, Web3 &amp; AI Systems">
+  <meta property="og:description" content="Software Engineering student at İnönü Üniversitesi building deterministic state machines, real-time SSE streaming APIs, and on-chain payment &amp; DeFi protocols across Solana and Monad.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://naol96.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Naol Abdisa (naol96) — Software Engineer">
+  <meta name="twitter:description" content="Backend Systems, Distributed Architectures, Web3/DeFi Protocols &amp; AI Systems.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='18' fill='%23020617'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html:not(.dark) {
+      color-scheme: light;
+    }
+    .bg-grid-dark {
+      background-image: linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .bg-grid-light {
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 overflow-x-hidden">
+  <!-- Subtle background grid -->
+  <div id="grid-bg" class="fixed inset-0 pointer-events-none bg-grid-dark dark:opacity-100 opacity-0 transition-opacity"></div>
+  <div class="fixed inset-0 pointer-events-none bg-grid-light dark:opacity-0 opacity-100 transition-opacity"></div>
+
+  <!-- Ambient glow -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[48rem] max-w-full h-96 bg-emerald-500/10 dark:bg-emerald-500/15 blur-3xl rounded-full pointer-events-none -z-10"></div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 glass-card">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-mono font-semibold text-base tracking-tight text-slate-900 dark:text-white shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 font-bold flex items-center justify-center text-sm shadow-sm">N</span>
+        <span>naol96<span class="text-emerald-500">.dev</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">About</a>
+        <a href="#projects" class="px-3 py-2 rounded-lg hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Projects</a>
+        <a href="#repositories" class="px-3 py-2 rounded-lg hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Repos</a>
+        <a href="#skills" class="px-3 py-2 rounded-lg hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Skills</a>
+        <a href="#experience" class="px-3 py-2 rounded-lg hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Experience</a>
+        <a href="#contact" class="px-3 py-2 rounded-lg hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/naol96" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 text-slate-700 dark:text-slate-200 transition-colors">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span>GitHub</span>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle light and dark theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-200 transition-colors">
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3">
+      <div class="flex flex-col gap-1 text-sm font-medium">
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+        <a href="#repositories" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Repositories</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Experience</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Left -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+            <span>Seeking Software Engineering Internship &amp; Co-op Roles</span>
+          </div>
+
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
+              Naol Abdisa
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-cyan-500 to-sky-500 text-2xl sm:text-3xl lg:text-4xl font-bold mt-2 pb-1">
+                Backend, Web3 &amp; AI Systems Engineer
+              </span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+              Software Engineering student at İnönü Üniversitesi building deterministic state machines, real-time SSE streaming APIs, and on-chain payment &amp; DeFi protocols across Solana and Monad.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-sm shadow-emerald-600/20 transition-colors">
+              <span>Explore Projects</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://github.com/naol96" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500 dark:hover:border-emerald-400 text-slate-800 dark:text-slate-100 font-semibold text-sm transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>github.com/naol96</span>
+            </a>
+            <button id="hero-copy-email" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900/70 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-sm transition-colors">
+              <i data-lucide="copy" class="w-4 h-4 text-emerald-500"></i>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <!-- Compact Grounded Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+              <div class="text-xl font-bold font-mono text-slate-900 dark:text-white">100+</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">LeetCode Solved</div>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+              <div id="stat-repo-count" class="text-xl font-bold font-mono text-slate-900 dark:text-white">8</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Public GitHub Repos</div>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+              <div class="text-xl font-bold font-mono text-slate-900 dark:text-white">2</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">2026 Hackathons</div>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60">
+              <div class="text-xl font-bold font-mono text-slate-900 dark:text-white">4</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Fluent Languages</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right: Interactive Developer Terminal -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 shadow-xl overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-3 bg-slate-950/90 border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-full bg-rose-500/85"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/85"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/85"></span>
+              </div>
+              <div class="flex items-center gap-1 text-xs font-mono" role="tablist" aria-label="Terminal view">
+                <button type="button" data-term-tab="whoami" class="term-tab px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-colors">whoami</button>
+                <button type="button" data-term-tab="stack" class="term-tab px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 transition-colors">stack.json</button>
+                <button type="button" data-term-tab="hackathons" class="term-tab px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 transition-colors">hackathons</button>
+              </div>
+            </div>
+            <div id="terminal-body" class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed min-h-[290px] space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">01 / About</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Engineering Focus</h2>
+        </div>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Malatya, Türkiye · İnönü Üniversitesi · Software Engineering</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="server" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Backend &amp; Architecture</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Developing modular services, real-time SSE streaming APIs, deterministic state machines, and test-driven backend architectures using Python, TypeScript, FastAPI, and Node.js.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+            <i data-lucide="blocks" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Web3 &amp; FinTech Rails</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Built on-chain streaming payment rails, state channel settlement watchers, and rising-premium DeFi liquidation mechanisms across Solana and Monad.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-semibold text-lg">AI Systems &amp; Algorithms</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Designing deterministic risk engines for AI trading agents alongside strong CS fundamentals—backed by 100+ algorithmic solutions in Python on LeetCode.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">02 / Featured Work</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Selected Projects</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="project-filters" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="proj-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition-colors">All (4)</button>
+          <button type="button" data-filter="backend-ai" class="proj-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Backend &amp; AI</button>
+          <button type="button" data-filter="web3" class="proj-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Web3 &amp; DeFi</button>
+          <button type="button" data-filter="algorithms" class="proj-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Algorithms</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- GitHub Repositories Explorer -->
+    <section id="repositories" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">03 / Open Source</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">GitHub Repositories</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="repo-search" type="text" placeholder="Filter repositories..." class="pl-9 pr-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 w-52">
+          </div>
+          <button id="sync-github-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-500 dark:hover:border-emerald-400 text-slate-700 dark:text-slate-200 transition-colors">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Sync Live API</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="repo-status-msg" class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-4">Showing 8 public repositories from github.com/naol96</p>
+
+      <div id="repos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">04 / Tech Stack</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Technical Skills</h2>
+        </div>
+
+        <div id="skill-tabs" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-skill-cat="all" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition-colors">All</button>
+          <button type="button" data-skill-cat="languages" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Languages</button>
+          <button type="button" data-skill-cat="backend" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Backend &amp; APIs</button>
+          <button type="button" data-skill-cat="databases" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Databases</button>
+          <button type="button" data-skill-cat="web3" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Web3</button>
+          <button type="button" data-skill-cat="tools" class="skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors">Tools</button>
+        </div>
+      </div>
+
+      <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Experience, Hackathons & Education -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">05 / Background</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Hackathons, Experience &amp; Education</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Timeline -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-semibold text-base text-slate-900 dark:text-white">OKX TR × Team1 Agentic Hackathon</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Ankara · 2026</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Built <strong>Gölge Defter</strong>, a deterministic AI agent trading risk engine and shadow ledger integrating OKX market data with FastAPI and algorithmic risk controls.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-semibold text-base text-slate-900 dark:text-white">Monad Blitz Ankara v4</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">Ankara · Oct 2026</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Co-built <strong>Kalan</strong>, a rising-premium DeFi liquidation protocol in Solidity on Monad designed to return excess collateral back to borrowers.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-semibold text-base text-slate-900 dark:text-white">IT &amp; Communications Intern / Support &amp; Operations</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SiberTim &amp; IT Projects</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Analyzed end-user requirements, supported technical operations, and translated complex technical workflows into clear solutions for cross-functional teams and users.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-semibold text-base text-slate-900 dark:text-white">Project Developer — Digital Parent-School Communication System</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">İnönü Üniversitesi</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Designed a user-centered communication platform connecting parents and teachers with structured workflows focused on clarity and reliability.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-semibold text-base text-slate-900 dark:text-white">International Student Coordinator &amp; Community Leader</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">African Studies Society · Ongoing</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Primary point of contact for international students at İnönü Üniversitesi; led multicultural program planning, university &amp; local government cultural events, and field coordination across Türkiye.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar: Education & Languages -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-semibold text-base">Education</h3>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white">B.Sc. in Software Engineering</div>
+              <div class="text-sm text-slate-600 dark:text-slate-300 mt-0.5">İnönü Üniversitesi</div>
+              <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Malatya, Türkiye</div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-semibold text-base">Spoken Languages</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-sm font-semibold">English</div>
+                <div class="text-xs text-emerald-600 dark:text-emerald-400">Fluent</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-sm font-semibold">Turkish</div>
+                <div class="text-xs text-emerald-600 dark:text-emerald-400">Fluent</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-sm font-semibold">Amharic</div>
+                <div class="text-xs text-emerald-600 dark:text-emerald-400">Fluent</div>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+                <div class="text-sm font-semibold">Oromo</div>
+                <div class="text-xs text-emerald-600 dark:text-emerald-400">Fluent</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">06 / Contact</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Let's Build Together</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            I'm actively looking for a <strong>Software Engineering Internship or Co-op role</strong> in backend systems, Web3 infrastructure, or AI engineering. Reach out directly by email or connect on GitHub.
+          </p>
+
+          <div class="space-y-2.5 pt-2">
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+              <div class="flex items-center gap-3 min-w-0">
+                <i data-lucide="mail" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                <span class="text-sm font-mono truncate">naolabdisa496@gmail.com</span>
+              </div>
+              <button id="contact-copy-email" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition-colors shrink-0">Copy</button>
+            </div>
+
+            <a href="https://github.com/naol96" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500 transition-colors">
+              <div class="flex items-center gap-3">
+                <i data-lucide="github" class="w-4 h-4 text-emerald-500"></i>
+                <span class="text-sm font-mono">github.com/naol96</span>
+              </div>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-400"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Email Composer -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Your Name</label>
+                <input id="sender-name" type="text" required="" placeholder="Alex Rivera" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+              </div>
+              <div>
+                <label for="sender-subject" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Subject</label>
+                <input id="sender-subject" type="text" required="" placeholder="Software Engineering Internship" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+              </div>
+            </div>
+            <div>
+              <label for="sender-message" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Message</label>
+              <textarea id="sender-message" rows="4" required="" placeholder="Hi Naol, I saw your portfolio and wanted to reach out about..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Opens your email client pre-addressed to naolabdisa496@gmail.com</span>
+              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Compose Email</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="font-mono">© 2026 Naol Abdisa (naol96) · Built for GitHub Pages</div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/naol96" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors">GitHub</a>
+        <a href="mailto:naolabdisa496@gmail.com" class="hover:text-emerald-500 transition-colors">Email</a>
+        <a href="#top" class="hover:text-emerald-500 transition-colors">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-4 p-5 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <span id="modal-badge" class="inline-block font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 mb-2"></span>
+          <h3 id="modal-title" class="text-xl font-bold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close project details" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Highlights</div>
+          <ul id="modal-highlights" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-200 list-disc pl-5"></ul>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Tech Stack</div>
+          <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+      <div class="px-5 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
+        <button id="modal-dismiss-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Close</button>
+        <a id="modal-link" href="https://github.com/naol96" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span id="modal-link-label">View on GitHub</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-200">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-medium shadow-lg border border-slate-700 dark:border-emerald-500">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-white shrink-0"></i>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Grounded Data Models (sourced from github.com/naol96, naol96/README.md, and user CV)
+      const FEATURED_PROJECTS = [
+        {
+          id: 'golge-defter',
+          title: 'Gölge Defter (Shadow Ledger)',
+          category: 'backend-ai',
+          categoryLabel: 'Backend & AI',
+          context: 'OKX TR × Team1 Agentic Hackathon · Ankara 2026',
+          summary: 'Deterministic AI agent trading risk engine and shadow ledger ("Gölge Defter + Yatırım Anayasası") built to enforce algorithmic risk rules against live OKX market data.',
+          highlights: [
+            'Deterministic risk-validation layer governing autonomous AI trading agent decisions.',
+            'Shadow ledger tracking positions, rules, and state transitions with FastAPI.',
+            'Built and demonstrated at OKX TR × Team1 Agentic Hackathon in Ankara (2026).'
+          ],
+          stack: ['Python', 'FastAPI', 'Algorithmic Risk Management', 'OKX Market Data'],
+          url: 'https://github.com/naol96/golge-defter',
+          linkLabel: 'View Repository',
+          linkIcon: 'github'
+        },
+        {
+          id: 'boundpay',
+          title: 'BoundPay',
+          category: 'web3',
+          categoryLabel: 'Web3 & DeFi',
+          context: 'AI-Native Streaming Micropayments',
+          summary: 'AI-native streaming micropayments and provider metering middleware running on Solana Payment Channels with SQLite WAL persistence and Server-Sent Events (SSE).',
+          highlights: [
+            'Real-time SSE streaming API metering per-request and per-token provider usage.',
+            'Solana Payment Channels / PayKit settlement watcher and off-chain state tracking.',
+            'SQLite WAL mode storage designed for low-latency concurrent writes.'
+          ],
+          stack: ['TypeScript', 'Node.js', 'Solana Payment Channels', 'SQLite WAL', 'SSE'],
+          url: 'https://github.com/naol96/boundpay',
+          linkLabel: 'View Repository',
+          linkIcon: 'github'
+        },
+        {
+          id: 'kalan',
+          title: 'Kalan (Liquidations That Give Back)',
+          category: 'web3',
+          categoryLabel: 'Web3 & DeFi',
+          context: 'Monad Blitz Ankara v4 · Oct 2026',
+          summary: 'Co-built rising-premium DeFi liquidation protocol on Monad engineered to return excess collateral back to borrowers during liquidation events.',
+          highlights: [
+            'Rising-premium auction mechanics improving capital efficiency for DeFi lending.',
+            'Smart contracts implemented in Solidity targeting the Monad EVM environment.',
+            'Co-built at Monad Blitz Ankara v4 (October 2026) with a live on-chain demo.'
+          ],
+          stack: ['Solidity', 'Monad', 'DeFi Lending Mechanics', 'Web3'],
+          url: 'https://kalan-umber.vercel.app',
+          linkLabel: 'Live Demo',
+          linkIcon: 'external-link'
+        },
+        {
+          id: 'leetcode',
+          title: 'LeetCode Problem Solving',
+          category: 'algorithms',
+          categoryLabel: 'Algorithms',
+          context: '100+ Problems Solved',
+          summary: 'Curated collection of 100+ algorithmic solutions in Python focused on data structures, time/space complexity analysis, and clean, maintainable implementations.',
+          highlights: [
+            'Covers graphs, dynamic programming, trees, sliding window, and greedy algorithms.',
+            'Consistent focus on readable Python implementations and edge-case handling.',
+            'Publicly maintained across LeetCode practice repositories on GitHub.'
+          ],
+          stack: ['Python', 'Data Structures', 'Algorithms'],
+          url: 'https://github.com/naol96/LeetCode',
+          linkLabel: 'View Repository',
+          linkIcon: 'github'
+        }
+      ];
+
+      let REPOSITORIES = [
+        {
+          name: 'golge-defter',
+          description: 'Gölge Defter + Yatırım Anayasası | OKX TR x Team1 Agentic Hackathon Ankara 2026',
+          language: 'Python',
+          stars: 0,
+          url: 'https://github.com/naol96/golge-defter'
+        },
+        {
+          name: 'boundpay',
+          description: 'AI-native streaming micropayments & provider metering on Solana Payment Channels',
+          language: 'Shell',
+          stars: 0,
+          url: 'https://github.com/naol96/boundpay'
+        },
+        {
+          name: 'LeetCode',
+          description: 'LeetCode solutions and algorithm practice in Python (Data Structures & Algorithms)',
+          language: 'Python',
+          stars: 0,
+          url: 'https://github.com/naol96/LeetCode'
+        },
+        {
+          name: 'leetcode-solution',
+          description: 'Solved problems on LeetCode',
+          language: 'Algorithm',
+          stars: 0,
+          url: 'https://github.com/naol96/leetcode-solution'
+        },
+        {
+          name: 'leet-solutions',
+          description: 'Algorithm practice repository',
+          language: 'Code',
+          stars: 0,
+          url: 'https://github.com/naol96/leet-solutions'
+        },
+        {
+          name: 'web-project',
+          description: 'Web development project repository',
+          language: 'Web',
+          stars: 0,
+          url: 'https://github.com/naol96/web-project'
+        },
+        {
+          name: 'kibur-repo',
+          description: 'Public project repository',
+          language: 'Code',
+          stars: 0,
+          url: 'https://github.com/naol96/kibur-repo'
+        },
+        {
+          name: 'naol96',
+          description: "Naol's GitHub Profile README",
+          language: 'Markdown',
+          stars: 0,
+          url: 'https://github.com/naol96/naol96'
+        }
+      ];
+
+      const SKILL_GROUPS = [
+        {
+          id: 'languages',
+          title: 'Languages',
+          icon: 'code-2',
+          items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'Go', 'C++', 'Bash']
+        },
+        {
+          id: 'backend',
+          title: 'Backend & APIs',
+          icon: 'server',
+          items: ['Node.js', 'FastAPI', 'Express', 'REST APIs', 'SSE (Server-Sent Events)', 'WebSockets']
+        },
+        {
+          id: 'databases',
+          title: 'Databases & Storage',
+          icon: 'database',
+          items: ['PostgreSQL', 'SQLite (WAL mode)', 'Redis']
+        },
+        {
+          id: 'web3',
+          title: 'Web3 & Smart Contracts',
+          icon: 'blocks',
+          items: ['Solana (Payment Channels / PayKit)', 'EVM / Solidity', 'DeFi Mechanics']
+        },
+        {
+          id: 'tools',
+          title: 'Tools & Practices',
+          icon: 'wrench',
+          items: ['Git', 'Docker', 'Linux / Shell', 'CI/CD', 'Unit & Invariant Testing', 'Vitest', 'Pytest']
+        }
+      ];
+
+      const TERMINAL_VIEWS = {
+        whoami: [
+          { prompt: '$ whoami', color: 'text-emerald-400' },
+          { text: 'Naol Abdisa (@naol96) — Software Engineer' },
+          { prompt: '$ cat focus.txt', color: 'text-emerald-400' },
+          { text: 'Backend Systems | Distributed Architectures | Web3/DeFi | AI Systems' },
+          { prompt: '$ cat status.txt', color: 'text-emerald-400' },
+          { text: 'Actively seeking Software Engineering Internship & Co-op roles.' },
+          { prompt: '$ echo $LOCATION', color: 'text-emerald-400' },
+          { text: 'Malatya, Türkiye (İnönü Üniversitesi — Software Engineering)' }
+        ],
+        stack: [
+          { prompt: '$ cat stack.json', color: 'text-emerald-400' },
+          { text: '{' },
+          { text: '  "languages": ["Python", "TypeScript", "Java", "Go", "C++"],' },
+          { text: '  "backend": ["FastAPI", "Node.js", "Express", "SSE", "WebSockets"],' },
+          { text: '  "storage": ["PostgreSQL", "SQLite WAL", "Redis"],' },
+          { text: '  "web3": ["Solana PayKit", "Solidity", "Monad", "DeFi"],' },
+          { text: '  "testing": ["Pytest", "Vitest", "Invariant Testing"]' },
+          { text: '}' }
+        ],
+        hackathons: [
+          { prompt: '$ tail -n 2 hackathons.log', color: 'text-emerald-400' },
+          { text: '[2026] OKX TR × Team1 Agentic Hackathon (Ankara)' },
+          { text: '  -> Built Gölge Defter: deterministic AI trading risk engine' },
+          { text: '[Oct 2026] Monad Blitz Ankara v4' },
+          { text: '  -> Co-built Kalan: rising-premium DeFi liquidation protocol' },
+          { prompt: '$ leetcode --stats', color: 'text-emerald-400' },
+          { text: 'Solved: 100+ problems (Python, Data Structures & Algorithms)' }
+        ]
+      };
+
+      const state = {
+        termTab: 'whoami',
+        projectFilter: 'all',
+        skillFilter: 'all',
+        repoQuery: ''
+      };
+
+      // Theme persistence (sandbox-safe try/catch)
+      function applyTheme(isDark) {
+        const html = document.documentElement;
+        if (isDark) {
+          html.classList.add('dark');
+        } else {
+          html.classList.remove('dark');
+        }
+        try {
+          localStorage.setItem('naol96_theme', isDark ? 'dark' : 'light');
+        } catch (_) {}
+      }
+
+      try {
+        const saved = localStorage.getItem('naol96_theme');
+        if (saved === 'light') applyTheme(false);
+        else applyTheme(true);
+      } catch (_) {
+        applyTheme(true);
+      }
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const label = document.getElementById('toast-message');
+        if (!toast || !label) return;
+        label.textContent = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('translate-y-20', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      // Copy email helper with execCommand fallback
+      function copyEmail() {
+        const email = 'naolabdisa496@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(
+            function () { showToast('Copied naolabdisa496@gmail.com'); },
+            function () { fallbackCopy(email); }
+          );
+        } else {
+          fallbackCopy(email);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + text);
+        } catch (_) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Render Terminal
+      function renderTerminal() {
+        const body = document.getElementById('terminal-body');
+        if (!body) return;
+        const lines = TERMINAL_VIEWS[state.termTab] || TERMINAL_VIEWS.whoami;
+        body.innerHTML = lines.map(function (line) {
+          if (line.prompt) {
+            return '<div class="pt-1 ' + line.color + ' font-semibold">' + escapeHtml(line.prompt) + '</div>';
+          }
+          return '<div class="text-slate-300 pl-2 whitespace-pre-wrap">' + escapeHtml(line.text) + '</div>';
+        }).join('');
+
+        document.querySelectorAll('.term-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-term-tab') === state.termTab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'term-tab px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-colors'
+            : 'term-tab px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 transition-colors';
+        });
+      }
+
+      // Render Featured Projects
+      function renderProjects() {
+        const grid = document.getElementById('projects-grid');
+        if (!grid) return;
+        const filtered = state.projectFilter === 'all'
+          ? FEATURED_PROJECTS
+          : FEATURED_PROJECTS.filter(function (p) { return p.category === state.projectFilter; });
+
+        grid.innerHTML = filtered.map(function (p) {
+          const tags = p.stack.map(function (t) {
+            return '<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">' + escapeHtml(t) + '</span>';
+          }).join('');
+          return (
+            '<article class="group flex flex-col justify-between p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500/60 transition-all shadow-sm hover:shadow-md">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-3">' +
+                  '<span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">' + escapeHtml(p.categoryLabel) + '</span>' +
+                  '<span class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">' + escapeHtml(p.context) + '</span>' +
+                '</div>' +
+                '<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">' + escapeHtml(p.title) + '</h3>' +
+                '<p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">' + escapeHtml(p.summary) + '</p>' +
+                '<div class="flex flex-wrap gap-1.5 mt-4">' + tags + '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-3 pt-5 mt-5 border-t border-slate-100 dark:border-slate-800/80">' +
+                '<button type="button" data-open-project="' + escapeHtml(p.id) + '" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">' +
+                  '<span>Architecture &amp; Details</span>' +
+                  '<i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>' +
+                '</button>' +
+                '<a href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">' +
+                  '<i data-lucide="' + escapeHtml(p.linkIcon || 'github') + '" class="w-3.5 h-3.5"></i>' +
+                  '<span>' + escapeHtml(p.linkLabel) + '</span>' +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        document.querySelectorAll('.proj-filter-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-filter') === state.projectFilter;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'proj-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition-colors'
+            : 'proj-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors';
+        });
+
+        refreshIcons();
+      }
+
+      // Render Repositories
+      function renderRepos() {
+        const grid = document.getElementById('repos-grid');
+        const status = document.getElementById('repo-status-msg');
+        if (!grid) return;
+
+        const q = state.repoQuery.trim().toLowerCase();
+        const list = q
+          ? REPOSITORIES.filter(function (r) {
+              return (r.name + ' ' + r.description + ' ' + r.language).toLowerCase().includes(q);
+            })
+          : REPOSITORIES;
+
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="col-span-full p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-500">No repositories match "' + escapeHtml(state.repoQuery) + '".</div>';
+          if (status) {
+            status.textContent = 'Showing 0 of ' + REPOSITORIES.length + ' repositories matching "' + state.repoQuery + '"';
+          }
+          return;
+        }
+
+        grid.innerHTML = list.map(function (r) {
+          return (
+            '<a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500/60 transition-colors">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+                  '<span class="font-mono text-sm font-semibold text-slate-900 dark:text-white truncate">' + escapeHtml(r.name) + '</span>' +
+                  '<i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>' +
+                '</div>' +
+                '<p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">' + escapeHtml(r.description || 'Public GitHub repository') + '</p>' +
+              '</div>' +
+              '<div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-3 mt-3 border-t border-slate-100 dark:border-slate-800/70">' +
+                '<span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>' + escapeHtml(r.language || 'Code') + '</span>' +
+                '<span>★ ' + Number(r.stars || 0) + '</span>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+
+        if (status) {
+          status.textContent = q
+            ? 'Showing ' + list.length + ' of ' + REPOSITORIES.length + ' repositories matching "' + state.repoQuery + '"'
+            : 'Showing ' + REPOSITORIES.length + ' public repositories from github.com/naol96';
+        }
+        refreshIcons();
+      }
+
+      // Live GitHub API Sync (graceful fallback)
+      async function syncGitHubRepos() {
+        const status = document.getElementById('repo-status-msg');
+        const btn = document.getElementById('sync-github-btn');
+        if (status) status.textContent = 'Syncing live repositories from api.github.com/users/naol96/repos...';
+        if (btn) btn.disabled = true;
+        try {
+          const res = await fetch('https://api.github.com/users/naol96/repos?sort=updated&per_page=20');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            REPOSITORIES = data.map(function (repo) {
+              return {
+                name: repo.name || 'repository',
+                description: repo.description || 'Public GitHub repository',
+                language: repo.language || 'Code',
+                stars: repo.stargazers_count || 0,
+                url: repo.html_url || 'https://github.com/naol96'
+              };
+            });
+            const statEl = document.getElementById('stat-repo-count');
+            if (statEl) statEl.textContent = String(REPOSITORIES.length);
+            renderRepos();
+            if (status) status.textContent = 'Live synced ' + REPOSITORIES.length + ' repositories from GitHub API.';
+            showToast('Synced live GitHub repositories');
+          } else {
+            throw new Error('Empty response');
+          }
+        } catch (_) {
+          if (status) status.textContent = 'Showing cached snapshot of ' + REPOSITORIES.length + ' public repositories from github.com/naol96 (API rate-limited or offline).';
+          showToast('Using verified repository snapshot');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      // Render Skills
+      function renderSkills() {
+        const container = document.getElementById('skills-container');
+        if (!container) return;
+        const groups = state.skillFilter === 'all'
+          ? SKILL_GROUPS
+          : SKILL_GROUPS.filter(function (g) { return g.id === state.skillFilter; });
+
+        container.innerHTML = groups.map(function (g) {
+          const pills = g.items.map(function (item) {
+            return '<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70">' + escapeHtml(item) + '</span>';
+          }).join('');
+          return (
+            '<div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 space-y-3.5">' +
+              '<div class="flex items-center gap-2.5">' +
+                '<div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">' +
+                  '<i data-lucide="' + escapeHtml(g.icon) + '" class="w-4 h-4"></i>' +
+                '</div>' +
+                '<h3 class="font-semibold text-sm text-slate-900 dark:text-white">' + escapeHtml(g.title) + '</h3>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-2">' + pills + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('.skill-tab-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-skill-cat') === state.skillFilter;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition-colors'
+            : 'skill-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors';
+        });
+
+        refreshIcons();
+      }
+
+      // Project Modal
+      function openProjectModal(projectId) {
+        const proj = FEATURED_PROJECTS.find(function (p) { return p.id === projectId; });
+        const modal = document.getElementById('project-modal');
+        if (!proj || !modal) return;
+        document.getElementById('modal-badge').textContent = proj.context;
+        document.getElementById('modal-title').textContent = proj.title;
+        document.getElementById('modal-desc').textContent = proj.summary;
+        document.getElementById('modal-highlights').innerHTML = proj.highlights.map(function (h) {
+          return '<li>' + escapeHtml(h) + '</li>';
+        }).join('');
+        document.getElementById('modal-tags').innerHTML = proj.stack.map(function (t) {
+          return '<span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">' + escapeHtml(t) + '</span>';
+        }).join('');
+        const link = document.getElementById('modal-link');
+        link.href = proj.url;
+        document.getElementById('modal-link-label').textContent = proj.linkLabel;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        refreshIcons();
+      }
+
+      function closeProjectModal() {
+        const modal = document.getElementById('project-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Wire up all event listeners
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(!isDark);
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('hero-copy-email').addEventListener('click', copyEmail);
+      document.getElementById('contact-copy-email').addEventListener('click', copyEmail);
+
+      document.querySelectorAll('.term-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.termTab = btn.getAttribute('data-term-tab');
+          renderTerminal();
+        });
+      });
+
+      document.getElementById('project-filters').addEventListener('click', function (e) {
+        const btn = e.target.closest('.proj-filter-btn');
+        if (!btn) return;
+        state.projectFilter = btn.getAttribute('data-filter');
+        renderProjects();
+      });
+
+      document.getElementById('projects-grid').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-open-project]');
+        if (!btn) return;
+        openProjectModal(btn.getAttribute('data-open-project'));
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('modal-dismiss-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', function (e) {
+        if (e.target === e.currentTarget) closeProjectModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      document.getElementById('repo-search').addEventListener('input', function (e) {
+        state.repoQuery = e.target.value;
+        renderRepos();
+      });
+      document.getElementById('sync-github-btn').addEventListener('click', syncGitHubRepos);
+
+      document.getElementById('skill-tabs').addEventListener('click', function (e) {
+        const btn = e.target.closest('.skill-tab-btn');
+        if (!btn) return;
+        state.skillFilter = btn.getAttribute('data-skill-cat');
+        renderSkills();
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('sender-name').value.trim();
+        const subject = document.getElementById('sender-subject').value.trim();
+        const message = document.getElementById('sender-message').value.trim();
+        if (!name || !subject || !message) {
+          showToast('Please fill in all fields first');
+          return;
+        }
+        const body = 'Hi Naol,\n\n' + message + '\n\nBest,\n' + name;
+        const mailto = 'mailto:naolabdisa496@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        window.location.href = mailto;
+        showToast('Opening email draft to naolabdisa496@gmail.com');
+      });
+
+      // Initial render
+      renderTerminal();
+      renderProjects();
+      renderRepos();
+      renderSkills();
+      refreshIcons();
+    })();
+  </script>
+</body>
+</html>
